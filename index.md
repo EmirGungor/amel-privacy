@@ -1,6 +1,6 @@
 # Gizlilik Politikası ve KVKK Aydınlatma Metni — Amel
 
-**Yürürlük tarihi:** 16 Kasım 2026
+**Yürürlük tarihi:** 25 Aralık 2026
 **Uygulama:** Amel — İslami Yaşam Asistanı (iOS ve Android)
 **Veri sorumlusu / geliştirici:** Emir Güngör (bireysel geliştirici)
 **İletişim:** application.amel@gmail.com
@@ -13,8 +13,8 @@ karşılamak üzere hazırlanmıştır (bkz. Bölüm 9).
 
 ## Kısa özet
 
-- **İbadet ve kişisel kayıtlarınız cihazınızda kalır.** Namaz işaretlemeleri, alışkanlıklar,
-  zikir sayıları, günlük notlarınız, ilaç ve sağlık kayıtlarınız, favorileriniz sunucularımıza
+- **İbadet ve kişisel kayıtlarınız cihazınızda kalır.** Namaz işaretlemeleri, oruç kayıtları,
+  hatim ilerlemesi, alışkanlıklar, zikir sayıları, günlük notlarınız, ilaç ve sağlık kayıtlarınız, favorileriniz sunucularımıza
   gönderilmez.
 - **Uygulama içinde reklam gösterilmez.** Ancak uygulama; kullanım istatistiği (Google
   Firebase Analytics) ve reklam kampanyalarımızın ölçümü (Meta ve TikTok SDK'ları) için
@@ -34,6 +34,8 @@ yedeklenmez:
 
 - Tanışma adımlarında girdiğiniz ad (isteğe bağlı), seçtiğiniz hedefler ve ilgi alanları
 - Namaz işaretlemeleri, kaza namazı sayıları, nafile namaz kayıtları
+- Oruç kayıtları (tuttum, tutmadım, mazeretliyim), kaza orucu sayıları
+- Hatim süresi, okuduğunuz cüzler ve kaldığınız ayet
 - Alışkanlıklar, alışkanlık zincirleri, mazeret günleri, hatırlatma saatleri, rozetler
 - Zikir (tesbihat) sayaçları
 - Günlük (journal) notları ve ruh hâli kayıtları
@@ -61,7 +63,8 @@ Namaz vakitlerini ve kıble yönünü hesaplamak için konum izni istenir.
 
 ## 3. Bildirimler
 
-Namaz, ayet/hadis, alışkanlık hatırlatmaları, akşam özeti ve ilaç hatırlatmaları
+Namaz, ayet/hadis, alışkanlık hatırlatmaları, akşam özeti, ilaç hatırlatmaları, vakit öncesi
+hatırlatma, sahur, iftar, hatim ve dini gün hatırlatmaları
 cihazınızda **yerel olarak** planlanır. Bildirim sunucusu (push) kullanılmaz.
 
 ## 4. Üçüncü taraf hizmetler ve SDK'lar
@@ -71,7 +74,7 @@ tabidir.
 
 | Hizmet | Ne için | Hangi veriler | Nerede işlenir |
 |---|---|---|---|
-| **Google Firebase Analytics** | Uygulama kullanım istatistiği; Google Ads kampanya ölçümü | Uygulama içi olaylar (ör. ekran/adım görüntüleme, abonelik satın alma olayı, alışkanlık işaretleme olayı — içerik değil), uygulama örneği kimliği, rastgele üretilmiş kurulum kimliği, cihaz modeli, işletim sistemi, dil, yaklaşık ülke/bölge (IP'den), Android'de reklam kimliği | Google LLC, ABD ve diğer ülkeler |
+| **Google Firebase Analytics** | Uygulama kullanım istatistiği; Google Ads kampanya ölçümü | Uygulama içi olaylar (ör. ekran/adım görüntüleme, abonelik satın alma olayı, alışkanlık işaretleme olayı, hangi bölümün açıldığı (ör. Oruç, Hatim, Tesbih) — içerik değil; oruç tutup tutmadığınız, mazeretiniz ve ne okuduğunuz gönderilmez), uygulama örneği kimliği, rastgele üretilmiş kurulum kimliği, cihaz modeli, işletim sistemi, dil, yaklaşık ülke/bölge (IP'den), Android'de reklam kimliği | Google LLC, ABD ve diğer ülkeler |
 | **Google Firebase Remote Config** | Uygulama ayarlarını uzaktan yönetmek | Firebase kurulum kimliği, uygulama sürümü, cihaz dili/ülkesi | Google LLC |
 | **Google Firebase Authentication (anonim)** | Rehber'e gelen isteklerin kötüye kullanımını önlemek ve kullanım sınırını uygulamak | Rastgele anonim kullanıcı kimliği (uid) ve kimlik doğrulama jetonu. Ad, e-posta, telefon **alınmaz**. | Google LLC |
 | **Google Cloud Functions + Firestore** (sunucumuz) | Rehber mesajlarını yapay zekaya iletmek; kullanım sınırı sayacı | Rehber mesajlarınız (yalnız aktarım sırasında), anonim uid, günlük/aylık soru **sayısı**, teknik kayıtlar (uid, zaman, işlenen metin uzunluğu — mesaj içeriği değil) | Google Cloud, `europe-west1` bölgesi (Belçika) |
@@ -222,7 +225,7 @@ duyurulur.
 
 # Privacy Policy — Amel (English)
 
-**Effective date:** November 16, 2026
+**Effective date:** December 25, 2026
 **Application:** Amel — Islamic Life Assistant (iOS and Android)
 **Data controller / developer:** Emir Güngör (independent developer)
 **Contact:** application.amel@gmail.com
@@ -231,8 +234,8 @@ If the Turkish and English versions differ, the Turkish version prevails.
 
 ## Summary
 
-- **Your worship and personal records stay on your device.** Prayer check-ins, habits,
-  dhikr counts, journal entries, medication and health records and favorites are never
+- **Your worship and personal records stay on your device.** Prayer check-ins, fasting
+  records, khatm progress, habits, dhikr counts, journal entries, medication and health records and favorites are never
   sent to our servers.
 - **No ads are shown in the app.** The app does send certain usage events and device
   identifiers to Google Firebase Analytics (usage statistics) and to the Meta and TikTok
@@ -248,7 +251,8 @@ If the Turkish and English versions differ, the Turkish version prevails.
 Stored in the app's local database (`niyet.db`, SQLite) and local preferences; never sent
 to the developer or third parties, never synced to our cloud: the optional name you enter
 during onboarding, goals and interests; prayer check-ins, qada counts, voluntary prayer
-logs; habits, habit chains, excused days, reminder times, badges; dhikr counts; journal
+logs; fasting records (fasted, not fasted, excused) and make-up fast counts; khatm
+duration, the juz you have read and the verse you stopped at; habits, habit chains, excused days, reminder times, badges; dhikr counts; journal
 notes and mood; medications, schedules and history, calorie/food and exercise logs;
 liked and saved verses, hadith and Names of Allah; app preferences; the Guide chat
 (kept on screen, not persisted). Deleting the app deletes all of it. Your device's own
@@ -263,14 +267,15 @@ on iOS; Google/device vendor on Android). Without permission you can pick a city
 
 ## 3. Notifications
 
-All notifications (prayer, verse/hadith, habit reminders, evening summary, medication)
+All notifications (prayer, verse/hadith, habit reminders, evening summary, medication,
+pre-prayer reminders, suhoor, iftar, khatm and religious day reminders)
 are scheduled **locally**. No push server is used.
 
 ## 4. Third-party services and SDKs
 
 | Service | Purpose | Data | Where |
 |---|---|---|---|
-| **Google Firebase Analytics** | Usage statistics; Google Ads measurement | In-app events (e.g. screen/step views, purchase event, habit check-in event — not content), app instance ID, random install ID, device model, OS, language, approximate country (from IP), advertising ID on Android | Google LLC, USA and other countries |
+| **Google Firebase Analytics** | Usage statistics; Google Ads measurement | In-app events (e.g. screen/step views, purchase event, habit check-in event, which section was opened such as Fasting, Khatm or Dhikr — not content; whether you fasted, your excuse and what you read are never sent), app instance ID, random install ID, device model, OS, language, approximate country (from IP), advertising ID on Android | Google LLC, USA and other countries |
 | **Google Firebase Remote Config** | Remote app configuration | Firebase installation ID, app version, device language/country | Google LLC |
 | **Google Firebase Authentication (anonymous)** | Abuse prevention and usage limits for the Guide | Random anonymous user ID and auth token. No name/email/phone. | Google LLC |
 | **Google Cloud Functions + Firestore** (our server) | Relaying Guide messages to the AI; usage counter | Your Guide messages (in transit only), anonymous uid, daily/monthly question **count**, technical logs (uid, time, text length — not content) | Google Cloud `europe-west1` (Belgium) |
